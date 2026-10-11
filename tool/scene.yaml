@@ -1,0 +1,7 @@
+# 场景配置文件
+# 修改 scene_index 来切换场景（0~35，共 36 个场景，对v2val集）
+scene_index: 20
+
+# content 目录（存放每个场景的 episode JSON 文件）
+content_dir: /home/imf/cgy/habitat/habitat-lab/data/datasets/objectnav/hm3d/v2/val/content
+
