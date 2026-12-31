@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="142" height="32" role="img" aria-label="Paper on IEEE Xplore">
-  <rect width="142" height="32" rx="6" fill="#18568a"/>
-  <g fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round">
-    <path d="M13 8h8l4 4v12H13zM21 8v5h4M16 16h6m-6 4h6"/>
-  </g>
-  <text x="34" y="21" font-family="Arial, sans-serif" font-weight="bold" font-size="13" fill="white">Paper · IEEE</text>
-  <path d="M120 20l8-8m-8 0h8v8" stroke="#fff" fill="none" stroke-width="1.5"/>
-</svg>
