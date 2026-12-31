@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 62" role="img" aria-label="ACRE">
+  <g fill="none" stroke="#10847b" stroke-width="9" stroke-linejoin="round">
+    <path d="M5 56 29 6 53 56 29 45Z"/>
+    <path d="M104 15a24 24 0 1 0 0 32"/>
+    <path d="M121 58V8h24a14 14 0 0 1 0 28h-24m21 0 19 22M222 8h-42v46h42m-42-23h34"/>
+  </g>
+  <circle cx="29" cy="46" r="9" fill="#fff"/>
+  <circle cx="29" cy="46" r="6.5" fill="#e56532"/>
+</svg>

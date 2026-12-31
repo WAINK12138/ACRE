@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACRE · Zero-Shot Object Navigation</title>
+  <meta name="description" content="ACRE combines vision-language verification, Bayesian mapping and adaptive frontier exploration for zero-shot object navigation. IEEE ICUS 2026.">
+  <meta property="og:title" content="ACRE · Zero-Shot Object Navigation">
+  <meta property="og:description" content="ACRE combines vision-language verification, Bayesian mapping and adaptive frontier exploration for zero-shot object navigation. IEEE ICUS 2026.">
+  <meta property="og:image" content="https://waink12138.github.io/ACRE/assets/poster.jpg">
+  <meta property="og:url" content="https://waink12138.github.io/ACRE/">
+  <link rel="canonical" href="https://waink12138.github.io/ACRE/">
+  <link rel="alternate" hreflang="en" href="https://waink12138.github.io/ACRE/">
+  <link rel="alternate" hreflang="zh-CN" href="https://waink12138.github.io/ACRE/zh.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body id="top">
+<header>
+  <nav class="wrap" aria-label="Project navigation">
+    <a class="brand" href="#top"><img src="assets/acre.svg" width="98" height="28" alt="ACRE"></a>
+    <a href="#demo">Demo</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#citation">Citation</a>
+    <a href="zh.html" class="language" lang="zh-CN">简体中文</a>
+  </nav>
+</header>
+<main>
+  <div class="hero wrap">
+    <p class="eyebrow">IEEE ICUS 2026 <span>·</span> Qingdao, China</p>
+    <h1><em>ACRE:</em> Adaptive Contextual Reasoning for Exploration<br> in VLM-Assisted Zero-Shot Object Navigation</h1>
+    <p class="authors">
+      <span>Guangyu Chen<sup>1</sup></span>
+      <span>Yuanzhi Ni<sup>1,†</sup></span>
+      <span>Ruizhe Ye<sup>2</sup></span>
+      <span>Zhenshu Zhu<sup>3</sup></span>
+    </p>
+    <p class="institutions">
+      <span><sup>1</sup> Jiangnan University</span>
+      <span><sup>2</sup> Wenzhou Vocational College of Science and Technology</span>
+      <span><sup>3</sup> Jiangsu Jinling Institute of Intelligent Manufacturing</span>
+      <span><sup>†</sup> Corresponding author</span>
+    </p>
+    <div class="actions">
+      <a class="primary" href="https://ieeexplore.ieee.org/abstract/document/11801302">
+        <svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>
+        IEEE Paper
+      </a>
+      <a href="https://github.com/WAINK12138/ACRE">
+        <svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+        GitHub
+      </a>
+      <a href="#citation">BibTeX ↓</a>
+    </div>
+  </div>
+  <figure id="demo" class="wrap">
+    <div class="player">
+      <video controls muted loop playsinline preload="metadata" poster="assets/poster.jpg" width="1120" height="480" aria-label="Habitat recording of ACRE looking for a toilet" aria-describedby="demo-caption">
+        <source src="assets/navigation.mp4" type="video/mp4">
+        <a href="assets/navigation.mp4">Open the recording</a>
+      </video>
+      <div class="chapters" hidden>
+        <strong>Find the toilet</strong>
+        <button data-time="3">00:03 <span>Living room</span></button>
+        <button data-time="16">00:16 <span>Hallway</span></button>
+        <button data-time="31">00:31 <span>Target in view</span></button>
+      </div>
+    </div>
+    <figcaption id="demo-caption">Habitat · Episode 14. Detections appear on the left. On the right, the red marker shows the agent and the green marker shows its current waypoint on the map it builds as it moves.</figcaption>
+  </figure>
+  <section id="method" class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Zero-shot object navigation</p>
+        <h2>Where should the agent look next?</h2>
+        <p>To find a toilet in an unfamiliar home, an agent has to interpret what it sees along the way. A bare corridor offers few clues, so exploring new space is useful. A kitchen full of appliances gives the agent a reason to look elsewhere.</p>
+        <p>ACRE adjusts how much it trusts these clues as the scene changes. When a possible target appears, a vision-language model checks the detection and the agent updates its map with evidence from successive views.</p>
+      </div>
+      <a href="assets/exploration.jpg"><img width="1864" height="1188" loading="lazy" src="assets/exploration.jpg" alt="Figure 1. First-person views and decisions along an example route to a toilet."></a>
+    </div>
+    <h2>How ACRE works</h2>
+    <a class="pipeline" href="assets/framework.png"><img width="2238" height="972" loading="lazy" src="assets/framework.png" alt="Figure 2. ACRE connects semantic mapping, adaptive exploration and local navigation in a feedback loop."></a>
+    <div class="stages">
+      <article>
+        <h3><span>01</span> Verify and map</h3>
+        <p>YOLO11 or YOLO-World detects objects and FastSAM segments them. ACRE fuses detector and VLM confidence, then uses Bayesian log-odds updates to combine RGB-D observations across views.</p>
+        <a href="https://github.com/WAINK12138/ACRE/blob/main/core/perception.py">Perception ↗</a>
+        <a href="https://github.com/WAINK12138/ACRE/blob/main/utils/l3mvn_mapping.py">Fusion ↗</a>
+      </article>
+      <article>
+        <h3><span>02</span> Select a frontier</h3>
+        <p>A language model identifies objects that suggest where the target might be. Weak clues favor exploring unknown space. Stronger clues shift the balance toward relevant objects. Negative context and travel cost lower a frontier’s score.</p>
+        <a href="https://github.com/WAINK12138/ACRE/blob/main/core/policy.py">Exploration policy ↗</a>
+      </article>
+      <article>
+        <h3><span>03</span> Plan the approach</h3>
+        <p>Once a target region satisfies the confidence and area thresholds, breadth-first search finds a reachable point. The Fast Marching Method plans the route. If later views undermine the detection, exploration resumes.</p>
+        <a href="https://github.com/WAINK12138/ACRE/blob/main/core/navigation.py">Navigation ↗</a>
+        <a href="https://github.com/WAINK12138/ACRE/blob/main/utils/fmm_planner.py">FMM ↗</a>
+      </article>
+    </div>
+  </section>
+  <section id="results" class="wrap">
+    <p class="eyebrow">Habitat evaluation</p>
+    <h2>Navigation results</h2>
+    <p>The paper evaluates six target categories on two HM3D validation splits. The agent searches for a chair, sofa, bed, toilet, TV monitor or plant.</p>
+    <div class="metrics">
+      <div><h3>HM3Dv1</h3><p>2,000 episodes across 20 scenes</p><strong>58.6% <small>SR</small></strong><strong>25.5% <small>SPL</small></strong></div>
+      <div><h3>HM3Dv2</h3><p>1,000 episodes across 36 scenes</p><strong>70.0% <small>SR</small></strong><strong>28.8% <small>SPL</small></strong></div>
+    </div>
+    <p>Success rate (SR) counts successful episodes. SPL weights each success by path efficiency relative to the shortest route. All scores are percentages. Higher is better. A dash marks an unreported result.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Scrollable table">
+  <table>
+    <thead><tr><th scope="col">Method</th><th scope="col">HM3Dv1 SR ↑</th><th scope="col">HM3Dv1 SPL ↑</th><th scope="col">HM3Dv2 SR ↑</th><th scope="col">HM3Dv2 SPL ↑</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">SemExp</th><td>37.9</td><td>18.8</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">ZSON</th><td>25.5</td><td>12.6</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">CoW</th><td>32.0</td><td>18.1</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">ESC</th><td>39.2</td><td>22.3</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">L3MVN</th><td>50.4</td><td>23.1</td><td>36.3</td><td>15.7</td></tr>
+      <tr><th scope="row">OpenFMNav</th><td>54.9</td><td>24.4</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">VLFM</th><td>50.9</td><td>23.6</td><td>56.9</td><td>27.5</td></tr>
+      <tr><th scope="row">InstructNav</th><td>—</td><td>—</td><td>58.0</td><td>20.9</td></tr>
+      <tr><th scope="row">SG-Nav</th><td>54.0</td><td>24.9</td><td>49.6</td><td>25.5</td></tr>
+      <tr class="ours"><th scope="row">ACRE</th><td>58.6</td><td>25.5</td><td>70.0</td><td>28.8</td></tr>
+    </tbody>
+  </table>
+</div>
+    <p class="note">Table II · On HM3Dv2, ACRE leads InstructNav by 12.0 percentage points in SR and VLFM by 1.3 points in SPL.</p>
+    <h2>Ablation studies</h2>
+    <details>
+      <summary>Detection and mapping</summary>
+      <p>Removing temporal fusion cuts SR by 11.8 percentage points on HM3Dv2. Retaining only the highest confidence can make an isolated false positive persist on the map.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Scrollable table">
+  <table>
+    <thead><tr><th scope="col">Variant</th><th scope="col">HM3Dv1 SR ↑</th><th scope="col">HM3Dv1 SPL ↑</th><th scope="col">HM3Dv2 SR ↑</th><th scope="col">HM3Dv2 SPL ↑</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">No VLM verification</th><td>50.8</td><td>20.9</td><td>65.6</td><td>26.1</td></tr>
+      <tr><th scope="row">No VLM, higher detection threshold</th><td>53.7</td><td>21.6</td><td>66.6</td><td>26.4</td></tr>
+      <tr><th scope="row">Maximum probability across views</th><td>55.1</td><td>22.3</td><td>68.1</td><td>26.2</td></tr>
+      <tr><th scope="row">No temporal fusion</th><td>41.9</td><td>18.5</td><td>58.2</td><td>20.6</td></tr>
+      <tr class="ours"><th scope="row">ACRE</th><td>58.6</td><td>25.5</td><td>70.0</td><td>28.8</td></tr>
+    </tbody>
+  </table>
+</div>
+    </details>
+    <details>
+      <summary>Exploration strategy on HM3Dv2</summary>
+      <p>Adapting the balance between semantics and geometry raises SR from 68.1% to 70.0% compared with equal weighting. Soft SPL also credits partial progress toward the goal.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Scrollable table">
+  <table>
+    <thead><tr><th scope="col">Variant</th><th scope="col">SR ↑</th><th scope="col">SPL ↑</th><th scope="col">Soft SPL ↑</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Geometry only</th><td>66.8</td><td>27.4</td><td>31.3</td></tr>
+      <tr><th scope="row">Semantics only</th><td>65.9</td><td>27.3</td><td>30.7</td></tr>
+      <tr><th scope="row">Fixed weighting (λ = 0.5)</th><td>68.1</td><td>27.9</td><td>31.4</td></tr>
+      <tr><th scope="row">No negative context penalty</th><td>69.3</td><td>28.2</td><td>31.6</td></tr>
+      <tr class="ours"><th scope="row">ACRE</th><td>70.0</td><td>28.8</td><td>32.1</td></tr>
+    </tbody>
+  </table>
+</div>
+    </details>
+    <details id="settings">
+      <summary>Experiment settings and repository defaults</summary>
+      <p>The experiments used DeepSeek-R1 and Qwen3-VL-Flash, a limit of 500 steps and a success distance of 0.2 m. The <a href="https://github.com/WAINK12138/ACRE/blob/main/config.example.yaml">example configuration</a> uses deepseek-v4-flash as the LLM. These seven settings also differ from Table I.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Scrollable table">
+  <table>
+    <thead><tr><th scope="col">Configuration key</th><th scope="col">Paper</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>mapping.detection_conf_threshold</code></th><td>0.2</td><td>0.1</td></tr>
+      <tr><th scope="row"><code>policy.frontier_context_radius_m</code></th><td>1.0</td><td>3.0</td></tr>
+      <tr><th scope="row"><code>policy.semantic_context_confidence_threshold</code></th><td>0.5</td><td>0</td></tr>
+      <tr><th scope="row"><code>policy.lambda_min</code></th><td>0.2</td><td>0</td></tr>
+      <tr><th scope="row"><code>policy.lambda_max</code></th><td>0.8</td><td>1</td></tr>
+      <tr><th scope="row"><code>policy.lambda_threshold</code></th><td>0.5</td><td>0.8</td></tr>
+      <tr><th scope="row"><code>policy.delta_cost_weight</code></th><td>0.1</td><td>0.05</td></tr>
+    </tbody>
+  </table>
+</div>
+    </details>
+  </section>
+  <section id="citation" class="wrap">
+    <div class="citation-title">
+      <h2>Citation</h2>
+      <button id="copy" type="button" hidden>Copy BibTeX</button>
+    </div>
+    <pre><code id="bibtex">@inproceedings{chen2026acre,
+  author    = {Chen, Guangyu and Ni, Yuanzhi and Ye, Ruizhe and Zhu, Zhenshu},
+  title     = {{ACRE}: Adaptive Contextual Reasoning for Exploration in {VLM}-Assisted Zero-Shot Object Navigation},
+  booktitle = {2026 IEEE International Conference on Unmanned Systems (ICUS)},
+  year      = {2026},
+  pages     = {1313--1318},
+  doi       = {10.1109/ICUS70319.2026.11801302},
+  url       = {https://ieeexplore.ieee.org/abstract/document/11801302}
+}</code></pre>
+    <p class="note">ICUS 2026 · pp. 1313–1318 · <a href="https://doi.org/10.1109/ICUS70319.2026.11801302">DOI 10.1109/ICUS70319.2026.11801302</a></p>
+  </section>
+</main>
+<footer class="wrap">
+  <span>ACRE · ICUS 2026</span>
+  <a href="https://ieeexplore.ieee.org/abstract/document/11801302">IEEE Xplore ↗</a>
+  <a href="https://github.com/WAINK12138/ACRE">GitHub ↗</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>
