@@ -11,8 +11,8 @@
     <sup>1</sup> Jiangnan University · <sup>2</sup> Wenzhou Vocational College of Science and Technology<br>
     <sup>3</sup> Jiangsu Jinling Institute of Intelligent Manufacturing · <sup>†</sup> Corresponding author
   </p>
-  <a href="https://ieeexplore.ieee.org/abstract/document/11801302"><img src="https://img.shields.io/badge/Paper-IEEE-2f80ed?style=flat-square" alt="Paper IEEE"></a>
-  <a href="https://waink12138.github.io/ACRE/"><img src="https://img.shields.io/badge/Project%20Page-ACRE-55b332?style=flat-square" alt="Project Page ACRE"></a>
+  <a href="https://ieeexplore.ieee.org/abstract/document/11801302"><img src="https://img.shields.io/badge/Paper-IEEE-blue" alt="Paper IEEE"></a>
+  <a href="https://waink12138.github.io/ACRE/"><img src="https://img.shields.io/badge/Project_Page-ACRE-green" alt="Project Page ACRE"></a>
 </div>
 
 <p align="center">
