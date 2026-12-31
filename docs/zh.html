@@ -3,189 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ACRE · 零样本目标导航</title>
-  <meta name="description" content="ACRE 通过视觉语言模型复核、贝叶斯建图和自适应前沿探索，在陌生环境中完成零样本目标导航。IEEE ICUS 2026。">
-  <meta property="og:title" content="ACRE · 零样本目标导航">
-  <meta property="og:description" content="ACRE 通过视觉语言模型复核、贝叶斯建图和自适应前沿探索，在陌生环境中完成零样本目标导航。IEEE ICUS 2026。">
+  <title>ACRE：视觉语言模型辅助的零样本目标导航与自适应上下文推理</title>
+  <meta name="description" content="ACRE 让智能体在陌生环境中寻找指定类别的物体，无需针对场景或目标类别进行专门训练。">
+  <meta property="og:title" content="ACRE：视觉语言模型辅助的零样本目标导航与自适应上下文推理">
+  <meta property="og:description" content="ACRE 让智能体在陌生环境中寻找指定类别的物体，无需针对场景或目标类别进行专门训练。">
   <meta property="og:image" content="https://waink12138.github.io/ACRE/assets/poster.jpg">
   <meta property="og:url" content="https://waink12138.github.io/ACRE/zh.html">
   <link rel="canonical" href="https://waink12138.github.io/ACRE/zh.html">
   <link rel="alternate" hreflang="en" href="https://waink12138.github.io/ACRE/">
   <link rel="alternate" hreflang="zh-CN" href="https://waink12138.github.io/ACRE/zh.html">
   <link rel="stylesheet" href="style.css">
-  <script src="page.js" defer></script>
+  <script defer src="page.js"></script>
 </head>
 <body id="top">
-<header>
-  <nav class="wrap" aria-label="项目导航">
-    <a class="brand" href="#top"><img src="assets/acre.svg" width="98" height="28" alt="ACRE"></a>
-    <a href="#demo">演示</a>
-    <a href="#method">方法</a>
-    <a href="#results">结果</a>
-    <a href="#citation">引用</a>
-    <a href="index.html" class="language" lang="en">English</a>
-  </nav>
-</header>
-<main>
-  <div class="hero wrap">
-    <p class="eyebrow">IEEE ICUS 2026 <span>·</span> 中国青岛</p>
-    <h1><em>ACRE</em> 视觉语言模型辅助的零样本目标导航<br>基于自适应上下文推理的探索方法</h1>
-    <p class="authors">
-      <span>Guangyu Chen<sup>1</sup></span>
-      <span>Yuanzhi Ni<sup>1,†</sup></span>
-      <span>Ruizhe Ye<sup>2</sup></span>
-      <span>Zhenshu Zhu<sup>3</sup></span>
-    </p>
-    <p class="institutions">
-      <span><sup>1</sup> 江南大学</span>
-      <span><sup>2</sup> 温州科技职业学院</span>
-      <span><sup>3</sup> 江苏金陵智造研究院</span>
-      <span><sup>†</sup> 通讯作者</span>
-    </p>
-    <div class="actions">
-      <a class="primary" href="https://ieeexplore.ieee.org/abstract/document/11801302">
-        <svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>
-        IEEE 论文
-      </a>
-      <a href="https://github.com/WAINK12138/ACRE">
-        <svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
-        GitHub
-      </a>
-      <a href="#citation">BibTeX ↓</a>
-    </div>
-  </div>
-  <figure id="demo" class="wrap">
-    <div class="player">
-      <video controls muted loop playsinline preload="metadata" poster="assets/poster.jpg" width="1120" height="480" aria-label="ACRE 在 Habitat 中寻找马桶的仿真录像" aria-describedby="demo-caption">
-        <source src="assets/navigation.mp4" type="video/mp4">
-        <a href="assets/navigation.mp4">打开演示视频</a>
-      </video>
-      <div class="chapters" hidden>
-        <strong>寻找马桶</strong>
-        <button data-time="3">00:03 <span>客厅</span></button>
-        <button data-time="16">00:16 <span>走廊</span></button>
-        <button data-time="31">00:31 <span>发现目标</span></button>
+  <header>
+    <div class="wrap">
+      <nav aria-label="语言">
+        <a href="index.html" class="language" lang="en">English</a>
+      </nav>
+      <h1>ACRE：视觉语言模型辅助的<span>零样本目标导航与自适应上下文推理</span></h1>
+      <p class="venue">2026 IEEE International Conference on Unmanned Systems (ICUS)</p>
+      <hr>
+      <p class="authors">
+        <span>Guangyu Chen<sup>1</sup></span>
+        <span>Yuanzhi Ni<sup>1,†</sup></span>
+        <span>Ruizhe Ye<sup>2</sup></span>
+        <span>Zhenshu Zhu<sup>3</sup></span>
+      </p>
+      <p class="affiliations">
+        <span><sup>1</sup> 江南大学</span>
+        <span><sup>2</sup> 温州科技职业学院</span>
+        <span><sup>3</sup> 江苏金陵智造研究院</span>
+      </p>
+      <p class="corresponding"><sup>†</sup> 通讯作者</p>
+      <div class="links">
+        <a href="https://ieeexplore.ieee.org/abstract/document/11801302">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>
+          论文
+        </a>
+        <a href="https://github.com/WAINK12138/ACRE">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+          代码
+        </a>
       </div>
     </div>
-    <figcaption id="demo-caption">Habitat 仿真第 14 回合。左侧是第一人称检测结果，右侧是智能体实时构建的语义地图。红色标记表示智能体，绿色标记表示当前导航点。</figcaption>
-  </figure>
-  <section id="method" class="wrap">
-    <div class="intro">
-      <div>
-        <p class="eyebrow">零样本目标导航</p>
-        <h2>下一步去哪里找？</h2>
-        <p>在陌生住宅里寻找马桶时，空荡的走廊几乎不给智能体提供线索，探索更多未知空间更有价值。进入厨房后，眼前的厨电则提示它应该换个地方找。</p>
-        <p>ACRE 根据线索强弱调整语义信息在探索中的权重。一旦出现疑似目标，视觉语言模型就会复核检测结果。智能体结合连续多个视角的观测更新地图。</p>
+  </header>
+  <main class="wrap">
+    <section id="abstract">
+      <h2>摘要</h2>
+      <p class="abstract">ACRE 让智能体在陌生环境中寻找指定类别的物体。智能体将多视角观测融合到语义地图中，用视觉语言模型复核疑似目标。线索不足时，它优先探索未知空间。发现相关物体后，它会转向更可能找到目标的区域。我们在 HM3Dv1 和 HM3Dv2 验证集上评测了六类目标的导航表现。</p>
+    </section>
+    <section id="overview">
+      <h2>系统总览</h2>
+      <a class="diagram" href="assets/framework.png">
+        <img src="assets/framework.png" width="2238" height="972" alt="ACRE 根据 RGB-D 图像构建语义地图，选取目标或探索前沿点进行局部导航。">
+      </a>
+    </section>
+    <section id="demo">
+      <h2>仿真实验</h2>
+      <div class="gallery" role="group" aria-label="Habitat 仿真演示">
+        <div class="slides" aria-live="polite">
+          <figure>
+            <video controls muted loop playsinline preload="metadata" poster="assets/poster.jpg" width="1120" height="480" aria-describedby="toilet-caption">
+              <source src="assets/navigation.mp4" type="video/mp4">
+              <a href="assets/navigation.mp4">观看寻找马桶的演示</a>
+            </video>
+            <figcaption id="toilet-caption">寻找马桶。智能体离开客厅，穿过走廊，在卫生间内找到目标。</figcaption>
+          </figure>
+          <figure>
+            <video controls muted loop playsinline preload="none" poster="assets/bed.jpg" width="1120" height="480" aria-describedby="bed-caption">
+              <source src="assets/bed.mp4" type="video/mp4">
+              <a href="assets/bed.mp4">观看寻找床的演示</a>
+            </video>
+            <figcaption id="bed-caption">寻找床。左侧为智能体的第一人称视角，右侧为随探索逐步更新的语义地图。</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/exploration.jpg"><img src="assets/exploration.jpg" width="1864" height="1188" loading="lazy" alt="蓝色路径串联各决策点，左侧显示对应的第一人称视角。"></a>
+            <figcaption>路径示意图展示了周围物体如何引导智能体寻找马桶。</figcaption>
+          </figure>
+        </div>
+        <div class="controls" hidden>
+          <button type="button" data-step="-1" aria-label="上一个示例">‹</button>
+          <button type="button" data-slide="0">马桶</button>
+          <button type="button" data-slide="1">床</button>
+          <button type="button" data-slide="2">路径示意</button>
+          <button type="button" data-step="1" aria-label="下一个示例">›</button>
+        </div>
       </div>
-      <a href="assets/exploration.jpg"><img width="1864" height="1188" loading="lazy" src="assets/exploration.jpg" alt="图 1。寻找马桶途中的第一人称视角、移动路径和决策过程。"></a>
-    </div>
-    <h2>ACRE 如何导航</h2>
-    <a class="pipeline" href="assets/framework.png"><img width="2238" height="972" loading="lazy" src="assets/framework.png" alt="图 2。语义建图、自适应探索与局部导航组成闭环。"></a>
-    <div class="stages">
-      <article>
-        <h3><span>01</span> 检测复核与建图</h3>
-        <p>YOLO11 或 YOLO-World 检测物体，FastSAM 提取实例掩码。ACRE 融合检测器和 VLM 的置信度，利用贝叶斯对数几率更新，将不同视角的 RGB-D 观测累积到语义地图中。</p>
-        <a href="https://github.com/WAINK12138/ACRE/blob/main/core/perception.py">感知 ↗</a>
-        <a href="https://github.com/WAINK12138/ACRE/blob/main/utils/l3mvn_mapping.py">融合 ↗</a>
-      </article>
-      <article>
-        <h3><span>02</span> 前沿点选择</h3>
-        <p>大语言模型推断哪些物体提示目标可能就在附近。线索不足时，优先探索能揭示更多未知空间的前沿点。正向线索越强，语义权重越大。负向线索和移动成本都会降低前沿点评分。</p>
-        <a href="https://github.com/WAINK12138/ACRE/blob/main/core/policy.py">探索策略 ↗</a>
-      </article>
-      <article>
-        <h3><span>03</span> 局部路径规划</h3>
-        <p>目标区域的置信度和面积达到阈值后，智能体先通过广度优先搜索找到可达点，再用快速行进法规划路径。若后续观测使目标区域不再满足阈值条件，智能体会恢复探索。</p>
-        <a href="https://github.com/WAINK12138/ACRE/blob/main/core/navigation.py">导航 ↗</a>
-        <a href="https://github.com/WAINK12138/ACRE/blob/main/utils/fmm_planner.py">FMM ↗</a>
-      </article>
-    </div>
-  </section>
-  <section id="results" class="wrap">
-    <p class="eyebrow">Habitat 仿真评测</p>
-    <h2>导航结果</h2>
-    <p>论文在两个 HM3D 验证集上评测六类目标，分别为椅子、沙发、床、马桶、电视或显示器、植物。</p>
-    <div class="metrics">
-      <div><h3>HM3Dv1</h3><p>20 个场景，2,000 个回合</p><strong>58.6% <small>SR</small></strong><strong>25.5% <small>SPL</small></strong></div>
-      <div><h3>HM3Dv2</h3><p>36 个场景，1,000 个回合</p><strong>70.0% <small>SR</small></strong><strong>28.8% <small>SPL</small></strong></div>
-    </div>
-    <p>成功率（SR）表示成功回合所占比例。SPL 根据实际路径相对于最短路径的效率为成功回合加权。表中数值均为百分比，越高越好。“—”表示论文未报告该项结果。</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="可左右滑动的表格">
-  <table>
-    <thead><tr><th scope="col">方法</th><th scope="col">HM3Dv1 SR ↑</th><th scope="col">HM3Dv1 SPL ↑</th><th scope="col">HM3Dv2 SR ↑</th><th scope="col">HM3Dv2 SPL ↑</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">SemExp</th><td>37.9</td><td>18.8</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">ZSON</th><td>25.5</td><td>12.6</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">CoW</th><td>32.0</td><td>18.1</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">ESC</th><td>39.2</td><td>22.3</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">L3MVN</th><td>50.4</td><td>23.1</td><td>36.3</td><td>15.7</td></tr>
-      <tr><th scope="row">OpenFMNav</th><td>54.9</td><td>24.4</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">VLFM</th><td>50.9</td><td>23.6</td><td>56.9</td><td>27.5</td></tr>
-      <tr><th scope="row">InstructNav</th><td>—</td><td>—</td><td>58.0</td><td>20.9</td></tr>
-      <tr><th scope="row">SG-Nav</th><td>54.0</td><td>24.9</td><td>49.6</td><td>25.5</td></tr>
-      <tr class="ours"><th scope="row">ACRE</th><td>58.6</td><td>25.5</td><td>70.0</td><td>28.8</td></tr>
-    </tbody>
-  </table>
-</div>
-    <p class="note">表 II · 在 HM3Dv2 上，ACRE 的成功率比 InstructNav 高 12.0 个百分点，SPL 比 VLFM 高 1.3 个百分点。</p>
-    <h2>消融实验</h2>
-    <details>
-      <summary>检测与建图</summary>
-      <p>在 HM3Dv2 上，去掉时序融合后，成功率下降 11.8 个百分点。仅保留历史最高置信度时，一次高置信度误检可能长期留在地图中。</p>
-      <div class="scroll" tabindex="0" role="region" aria-label="可左右滑动的表格">
-  <table>
-    <thead><tr><th scope="col">方案</th><th scope="col">HM3Dv1 SR ↑</th><th scope="col">HM3Dv1 SPL ↑</th><th scope="col">HM3Dv2 SR ↑</th><th scope="col">HM3Dv2 SPL ↑</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">去掉 VLM 复核</th><td>50.8</td><td>20.9</td><td>65.6</td><td>26.1</td></tr>
-      <tr><th scope="row">去掉 VLM 并提高检测阈值</th><td>53.7</td><td>21.6</td><td>66.6</td><td>26.4</td></tr>
-      <tr><th scope="row">仅保留历史最高置信度</th><td>55.1</td><td>22.3</td><td>68.1</td><td>26.2</td></tr>
-      <tr><th scope="row">去掉时序融合</th><td>41.9</td><td>18.5</td><td>58.2</td><td>20.6</td></tr>
-      <tr class="ours"><th scope="row">ACRE</th><td>58.6</td><td>25.5</td><td>70.0</td><td>28.8</td></tr>
-    </tbody>
-  </table>
-</div>
-    </details>
-    <details>
-      <summary>HM3Dv2 上的探索策略</summary>
-      <p>相比语义和几何信息各占一半权重的方案，自适应权重将成功率从 68.1% 提升至 70.0%。Soft SPL 还考虑未成功回合中智能体向目标靠近的程度。</p>
-      <div class="scroll" tabindex="0" role="region" aria-label="可左右滑动的表格">
-  <table>
-    <thead><tr><th scope="col">方案</th><th scope="col">SR ↑</th><th scope="col">SPL ↑</th><th scope="col">Soft SPL ↑</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">仅使用几何信息</th><td>66.8</td><td>27.4</td><td>31.3</td></tr>
-      <tr><th scope="row">仅使用语义信息</th><td>65.9</td><td>27.3</td><td>30.7</td></tr>
-      <tr><th scope="row">固定权重（λ = 0.5）</th><td>68.1</td><td>27.9</td><td>31.4</td></tr>
-      <tr><th scope="row">去掉负向语义惩罚</th><td>69.3</td><td>28.2</td><td>31.6</td></tr>
-      <tr class="ours"><th scope="row">ACRE</th><td>70.0</td><td>28.8</td><td>32.1</td></tr>
-    </tbody>
-  </table>
-</div>
-    </details>
-    <details id="settings">
-      <summary>实验设置与仓库示例配置</summary>
-      <p>实验使用 DeepSeek-R1 和 Qwen3-VL-Flash，每回合最多 500 步，成功距离阈值为 0.2 米。 <a href="https://github.com/WAINK12138/ACRE/blob/main/config.example.yaml">示例配置</a> 中的大语言模型为 deepseek-v4-flash，以下七项参数也与论文表 I 不同。</p>
-      <div class="scroll" tabindex="0" role="region" aria-label="可左右滑动的表格">
-  <table>
-    <thead><tr><th scope="col">配置项</th><th scope="col">论文</th><th scope="col">示例配置</th></tr></thead>
-    <tbody>
-      <tr><th scope="row"><code>mapping.detection_conf_threshold</code></th><td>0.2</td><td>0.1</td></tr>
-      <tr><th scope="row"><code>policy.frontier_context_radius_m</code></th><td>1.0</td><td>3.0</td></tr>
-      <tr><th scope="row"><code>policy.semantic_context_confidence_threshold</code></th><td>0.5</td><td>0</td></tr>
-      <tr><th scope="row"><code>policy.lambda_min</code></th><td>0.2</td><td>0</td></tr>
-      <tr><th scope="row"><code>policy.lambda_max</code></th><td>0.8</td><td>1</td></tr>
-      <tr><th scope="row"><code>policy.lambda_threshold</code></th><td>0.5</td><td>0.8</td></tr>
-      <tr><th scope="row"><code>policy.delta_cost_weight</code></th><td>0.1</td><td>0.05</td></tr>
-    </tbody>
-  </table>
-</div>
-    </details>
-  </section>
-  <section id="citation" class="wrap">
-    <div class="citation-title">
+    </section>
+    <section id="results">
+      <h2>基准对比</h2>
+      <div class="comparison">
+        <table>
+          <thead>
+            <tr><th scope="col" rowspan="2">方法</th><th scope="colgroup" colspan="2">HM3Dv1</th><th scope="colgroup" colspan="2">HM3Dv2</th></tr>
+            <tr><th scope="col">SR ↑</th><th scope="col">SPL ↑</th><th scope="col">SR ↑</th><th scope="col">SPL ↑</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">L3MVN</th><td>50.4</td><td>23.1</td><td>36.3</td><td>15.7</td></tr>
+            <tr><th scope="row">OpenFMNav</th><td>54.9</td><td>24.4</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">VLFM</th><td>50.9</td><td>23.6</td><td>56.9</td><td>27.5</td></tr>
+            <tr><th scope="row">InstructNav</th><td>—</td><td>—</td><td>58.0</td><td>20.9</td></tr>
+            <tr><th scope="row">SG-Nav</th><td>54.0</td><td>24.9</td><td>49.6</td><td>25.5</td></tr>
+            <tr class="ours"><th scope="row">ACRE</th><td>58.6</td><td>25.5</td><td>70.0</td><td>28.8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">数据节选自论文表 II。成功率（SR）和路径长度加权成功率（SPL）均以百分比表示，越高越好。“—”表示未报告。</p>
+    </section>
+    <section id="citation">
       <h2>引用</h2>
-      <button id="copy" type="button" hidden>复制 BibTeX</button>
-    </div>
-    <pre><code id="bibtex">@inproceedings{chen2026acre,
+      <div class="citation">
+        <pre><code id="bibtex">@inproceedings{chen2026acre,
   author    = {Chen, Guangyu and Ni, Yuanzhi and Ye, Ruizhe and Zhu, Zhenshu},
   title     = {{ACRE}: Adaptive Contextual Reasoning for Exploration in {VLM}-Assisted Zero-Shot Object Navigation},
   booktitle = {2026 IEEE International Conference on Unmanned Systems (ICUS)},
@@ -194,14 +123,13 @@
   doi       = {10.1109/ICUS70319.2026.11801302},
   url       = {https://ieeexplore.ieee.org/abstract/document/11801302}
 }</code></pre>
-    <p class="note">ICUS 2026 · pp. 1313–1318 · <a href="https://doi.org/10.1109/ICUS70319.2026.11801302">DOI 10.1109/ICUS70319.2026.11801302</a></p>
-  </section>
-</main>
-<footer class="wrap">
-  <span>ACRE · ICUS 2026</span>
-  <a href="https://ieeexplore.ieee.org/abstract/document/11801302">IEEE Xplore ↗</a>
-  <a href="https://github.com/WAINK12138/ACRE">GitHub ↗</a>
-  <a href="#top">回到顶部 ↑</a>
-</footer>
+        <div class="reference">
+          <a href="https://doi.org/10.1109/ICUS70319.2026.11801302">DOI 10.1109/ICUS70319.2026.11801302</a>
+          <button id="copy" type="button" aria-live="polite" hidden>复制 BibTeX</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">ACRE · ICUS 2026 &nbsp;·&nbsp; <a href="#top">回到顶部 ↑</a></footer>
 </body>
 </html>

@@ -1,0 +1,15 @@
+numpy==1.26.4
+Pillow==10.4.0
+numpy-quaternion==2023.0.4
+numba==0.60.0
+scipy==1.13.1
+opencv-python==4.11.0.86
+scikit-fmm==2025.1.29
+scikit-image==0.24.0
+ultralytics==8.4.9
+openai==2.29.0
+omegaconf==2.3.0
+PyYAML==6.0.3
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+gym==0.23.0

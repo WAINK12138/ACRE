@@ -1,7 +1,7 @@
 # config.yaml
 simulator:
   # 可调整参数
-  scene_dataset_root: /path/to/habitat-lab  # 场景数据集目录
+  scene_dataset_root: .  # 从仓库根目录启动，场景位于 data/scene_datasets/
   gpu_device_id: 0                                       # gpu设备id
   # 基础配置
   camera_height: 0.88      # 相机高度（米）
@@ -118,8 +118,8 @@ navigation:
 task:
   # 任务测试相关参数
   evaluation_mode: false                                                                                         # true=评测模式（多回合分batch进行），false=调试模式（运行指定回合）
-  evaluation_parallel_batches: 4                                                                                # 并行batch数量（>1时同时运行多个batch）
+  evaluation_parallel_batches: 1                                                                                # 并行batch数量（>1时同时运行多个batch）
   evaluation_batch_size: 0                                                                                      # 每个batch的episode数量（>0按固定大小切分，<=0按并行batch数量均分）
-  evaluation_episodes: 0                                                                                        # 评测episode数量（>0只跑前N个，<=0跑全集）
-  dataset_path: /path/to/habitat-lab/data/datasets/objectnav/hm3d/v2/val/val.json.gz     # 任务数据集目录
-  episode_index: 87                                                                                             # 任务编号（非负整数会自动映射范围内，可通过count计算目录下总任务数）
+  evaluation_episodes: 10                                                                                       # 评测episode数量（>0只跑前N个，<=0跑全集）
+  dataset_path: data/datasets/objectnav/hm3d/v2/val/val.json.gz     # 任务数据集目录
+  episode_index: 0                                                                                              # 任务编号（非负整数会自动映射范围内，可通过count计算目录下总任务数）

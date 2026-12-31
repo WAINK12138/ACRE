@@ -1,34 +1,49 @@
 const language = document.querySelector('.language');
-const video = document.querySelector('video');
-const chapters = document.querySelector('.chapters');
-const copy = document.querySelector('#copy');
-const zh = document.documentElement.lang === 'zh-CN';
-
-function followSection() {
-  const section = document.getElementById(location.hash.slice(1));
-  language.hash = section ? location.hash : '';
-  if (section instanceof HTMLDetailsElement) {
-    section.open = true;
-    section.scrollIntoView();
-  }
+function syncSection() {
+  language.hash = location.hash;
 }
-followSection();
-window.addEventListener('hashchange', followSection);
+syncSection();
+window.addEventListener('hashchange', syncSection);
 
-chapters.hidden = false;
-for (const button of chapters.querySelectorAll('[data-time]')) {
-  button.addEventListener('click', () => {
-    video.currentTime = Number(button.dataset.time);
-    video.play().catch(() => video.focus());
+const gallery = document.querySelector('.gallery');
+const figures = [...gallery.querySelectorAll('figure')];
+const controls = gallery.querySelector('.controls');
+const choices = [...controls.querySelectorAll('[data-slide]')];
+let active = 0;
+
+function showSlide(index) {
+  active = (index + figures.length) % figures.length;
+  figures.forEach((figure, i) => {
+    const current = i === active;
+    if (!current) figure.querySelector('video')?.pause();
+    figure.hidden = !current;
+    choices[i].setAttribute('aria-current', String(current));
   });
 }
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  video.play().catch(() => { /* Native controls remain available. */ });
-}
 
-copy.hidden = false;
+controls.addEventListener('click', event => {
+  const target = event.target.closest('button');
+  if (!target) return;
+  const { slide, step } = target.dataset;
+  showSlide(step ? active + Number(step) : Number(slide));
+});
+controls.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showSlide(active + (event.key === 'ArrowRight' ? 1 : -1));
+    choices[active].focus();
+  }
+});
+
+showSlide(0);
+gallery.classList.add('enhanced');
+controls.hidden = false;
+
+const copy = document.getElementById('copy');
 const label = copy.textContent;
+const zh = document.documentElement.lang === 'zh-CN';
 let reset;
+copy.hidden = false;
 copy.addEventListener('click', async () => {
   const bibtex = document.getElementById('bibtex');
   try {
