@@ -1,0 +1,19 @@
+# Local configuration and API keys
+/config.yaml
+.env
+.env.*
+
+# Downloaded assets and generated results
+/data
+/models
+/output
+*.pt
+*.bin
+*.safetensors
+*.log
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
