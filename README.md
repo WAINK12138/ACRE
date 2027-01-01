@@ -43,20 +43,30 @@ printf '\n/config.yaml\n/models\n/data\n/output/\n' >> .git/info/exclude
 
 ### Datasets
 
-The paper evaluates **both HM3Dv1 and HM3Dv2**. Download the ObjectNav validation episodes below and extract each `val/` folder, including `content/`, so that `val.json.gz` matches the path in the table. To switch datasets, set `task.dataset_path` in `config.yaml` to the corresponding path (see the [example](config.example.yaml)).
+We evaluated ACRE on the **HM3Dv1 and HM3Dv2** validation splits. Each split pairs 3D scenes with ObjectNav episodes.
 
-| ObjectNav download | Scenes | Episodes | Habitat scene UID | `task.dataset_path` |
+- **3D scenes** provide indoor environments, navigation meshes and semantic annotations. Request [Matterport access](https://matterport.com/habitat-matterport-3d-research-dataset) and follow the [Habitat-Sim guide](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility). From the repository root, use the scene UID below with `--data-path "$PWD/data"`.
+- **ObjectNav episodes** specify the start pose and target category for each run. In the [Habitat-Lab guide](https://github.com/facebookresearch/habitat-lab/blob/v0.3.3/DATASETS.md#task-datasets), find *Object goal navigation* and choose HM3DSem-v0.1 (v1) or HM3DSem-v0.2 (v2). Keep the entire `val/` directory, including `content/`.
+
+| Validation split | Scenes | Episodes | Scene UID | `task.dataset_path` |
 | --- | ---: | ---: | --- | --- |
-| [HM3Dv1](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v1/objectnav_hm3d_v1.zip) | 20 | 2,000 | `hm3d_val_v0.1` | `data/datasets/objectnav/hm3d/v1/val/val.json.gz` |
-| [HM3Dv2](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip) (default) | 36 | 1,000 | `hm3d_val_v0.2` | `data/datasets/objectnav/hm3d/v2/val/val.json.gz` |
+| HM3Dv1 | 20 | 2,000 | `hm3d_val_v0.1` | `data/datasets/objectnav/hm3d/v1/val/val.json.gz` |
+| HM3Dv2 (default) | 36 | 1,000 | `hm3d_val_v0.2` | `data/datasets/objectnav/hm3d/v2/val/val.json.gz` |
 
-Request [Matterport access](https://matterport.com/habitat-matterport-3d-research-dataset) and follow the [Habitat download guide](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility) using the UID above and `--data-path "$PWD/data"` from the repository root. If installing both versions, download **v2 first, then v1**. Habitat points `hm3d` at the last download. For v2, create or update the `hm3d_v0.2` link to point directly to the v2 scenes.
+Set `task.dataset_path` in `config.yaml` to select a split (see the [example](config.example.yaml)). If installing both versions, download v2 scenes before v1 so that `hm3d` points to v1. For v2, create a separate link to its scenes.
 
 ```bash
 ln -sfnT ../versioned_data/hm3d-0.2/hm3d data/scene_datasets/hm3d_v0.2
 ```
 
-Save [yolo11x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt) and [FastSAM-x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/FastSAM-x.pt) in `models/` for both datasets.
+### Pretrained models
+
+On both splits, ACRE uses **YOLO11x** by default to detect objects. **FastSAM-x** uses the detection boxes to generate object masks for semantic mapping. Follow the Ultralytics guides to obtain the weights.
+
+| Official guide | Task | Local checkpoint |
+| --- | --- | --- |
+| [YOLO11](https://docs.ultralytics.com/models/yolo11/) | Object detection | `models/yolo11x.pt` |
+| [FastSAM](https://docs.ultralytics.com/models/fast-sam/#available-models-supported-tasks-and-operating-modes) | Instance segmentation | `models/FastSAM-x.pt` |
 
 ### Running ACRE
 
@@ -112,20 +122,30 @@ printf '\n/config.yaml\n/models\n/data\n/output/\n' >> .git/info/exclude
 
 ### 数据集
 
-论文在 **HM3Dv1 和 HM3Dv2** 两个验证集上进行了评测。点击表中数据集名称下载 ObjectNav 任务包，解压完整的 `val/` 目录（含 `content/`），使 `val.json.gz` 的位置与表中路径一致。切换数据集时，将 `config.yaml` 中的 `task.dataset_path` 改为对应路径，参见[示例配置](config.example.yaml)。
+论文在 **HM3Dv1 和 HM3Dv2** 验证集上评测了 ACRE。每个版本都需要配套的三维场景和 ObjectNav 导航任务。
 
-| ObjectNav 任务下载 | 场景数 | 回合数 | Habitat 场景 UID | `task.dataset_path` |
+- **三维场景**提供室内环境、导航网格和语义标注。先向 [Matterport 申请访问权限](https://matterport.com/habitat-matterport-3d-research-dataset)，再按 [Habitat-Sim 官方指南](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility)下载。在仓库根目录使用下表中的场景 UID 和 `--data-path "$PWD/data"`。
+- **导航任务**指定每个回合的起点和目标类别。按 [Habitat-Lab 官方指南](https://github.com/facebookresearch/habitat-lab/blob/v0.3.3/DATASETS.md#task-datasets)选择 *Object goal navigation* 下的 HM3DSem-v0.1（v1）或 HM3DSem-v0.2（v2）。保留完整的 `val/` 目录及其 `content/` 子目录。
+
+| 验证集 | 场景数 | 回合数 | 场景 UID | `task.dataset_path` |
 | --- | ---: | ---: | --- | --- |
-| [HM3Dv1](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v1/objectnav_hm3d_v1.zip) | 20 | 2,000 | `hm3d_val_v0.1` | `data/datasets/objectnav/hm3d/v1/val/val.json.gz` |
-| [HM3Dv2](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip)（默认） | 36 | 1,000 | `hm3d_val_v0.2` | `data/datasets/objectnav/hm3d/v2/val/val.json.gz` |
+| HM3Dv1 | 20 | 2,000 | `hm3d_val_v0.1` | `data/datasets/objectnav/hm3d/v1/val/val.json.gz` |
+| HM3Dv2（默认） | 36 | 1,000 | `hm3d_val_v0.2` | `data/datasets/objectnav/hm3d/v2/val/val.json.gz` |
 
-申请 [Matterport 访问权限](https://matterport.com/habitat-matterport-3d-research-dataset)后，按 [Habitat 下载指南](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility)在仓库根目录使用表中的 UID 和 `--data-path "$PWD/data"` 下载场景。若两版都安装，请**先下载 v2，再下载 v1**，让 `hm3d` 指向最后下载的 v1。使用 v2 时，执行以下命令将 `hm3d_v0.2` 链接到独立的 v2 场景目录。
+在 `config.yaml` 中用 `task.dataset_path` 切换验证集，参见[示例配置](config.example.yaml)。若两版都安装，先下载 v2 场景，再下载 v1 场景，让 `hm3d` 指向 v1。使用 v2 时，为其场景目录建立独立链接。
 
 ```bash
 ln -sfnT ../versioned_data/hm3d-0.2/hm3d data/scene_datasets/hm3d_v0.2
 ```
 
-两套数据集共用 [yolo11x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt) 和 [FastSAM-x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/FastSAM-x.pt)，请将两个权重文件放入 `models/`。
+### 预训练模型
+
+在两个验证集上，ACRE 默认使用 **YOLO11x** 检测目标，再用 **FastSAM-x** 根据检测框生成物体掩码，用于语义建图。请按 Ultralytics 官方指南获取以下权重。
+
+| 官方指南 | 模型用途 | 本地权重路径 |
+| --- | --- | --- |
+| [YOLO11](https://docs.ultralytics.com/zh/models/yolo11/) | 目标检测 | `models/yolo11x.pt` |
+| [FastSAM](https://docs.ultralytics.com/zh/models/fast-sam/#available-models-supported-tasks-and-operating-modes) | 实例分割 | `models/FastSAM-x.pt` |
 
 ### 运行指南
 
