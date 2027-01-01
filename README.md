@@ -26,9 +26,11 @@
 
 ### Installation
 
-> Tested on Ubuntu 24.04 with Python 3.9, an NVIDIA GPU and PyTorch 2.8.0 (CUDA 12.8).
+We ran the **paper experiments** in Habitat on an Intel Core Ultra 7 265K CPU and an NVIDIA GeForce RTX 5070 Ti GPU.
 
-In a Python 3.9 [Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/linux.html) environment, install [PyTorch 2.8.0](https://pytorch.org/get-started/previous-versions/#v280), [Habitat-Sim 0.3.3](https://github.com/facebookresearch/habitat-sim/tree/v0.3.3#installation) and [Habitat-Lab 0.3.3](https://github.com/facebookresearch/habitat-lab/tree/v0.3.3#installation) using the official guides. Choose `withbullet` for Habitat-Sim and add `headless` on servers without a display. For Habitat-Lab, check out the `v0.3.3` tag and install only the core package.
+We recommend an **NVIDIA GPU with at least 16 GB of VRAM and RTX 5070 Ti performance or better** and matching Habitat-Sim and Habitat-Lab versions (0.3.3 or later). We tested 0.3.3. For newer releases, run the installation check below.
+
+For the tested Ubuntu 24.04 setup, use a Python 3.9 [Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/linux.html) environment and follow the official guides for [PyTorch 2.8.0](https://pytorch.org/get-started/previous-versions/#v280) (CUDA 12.8), [Habitat-Sim 0.3.3](https://github.com/facebookresearch/habitat-sim/tree/v0.3.3#installation) and [Habitat-Lab 0.3.3](https://github.com/facebookresearch/habitat-lab/tree/v0.3.3#installation). Select `withbullet` for Habitat-Sim and add `headless` on servers without a display. Only the core Habitat-Lab package is needed.
 
 ```bash
 git clone https://github.com/WAINK12138/ACRE.git
@@ -41,23 +43,24 @@ printf '\n/config.yaml\n/models\n/data\n/output/\n' >> .git/info/exclude
 
 ### Datasets
 
-Run all commands from the repository root. The default paths in [config.example.yaml](config.example.yaml) expect these files.
+The paper evaluates **both HM3Dv1 and HM3Dv2**. Download the ObjectNav validation episodes below and extract each `val/` folder, including `content/`, so that `val.json.gz` matches the path in the table. To switch datasets, set `task.dataset_path` in `config.yaml` to the corresponding path (see the [example](config.example.yaml)).
 
-| Resource | Where to put it |
-| --- | --- |
-| [yolo11x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt) and [FastSAM-x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/FastSAM-x.pt) | Save both checkpoints in `models/`. |
-| [ObjectNav HM3Dv2 episodes](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip) | Extract the archive’s `val/` folder, including `val.json.gz` and `content/`, to `data/datasets/objectnav/hm3d/v2/val/`. |
-| [HM3D v0.2 scenes](https://matterport.com/habitat-matterport-3d-research-dataset) | Request Matterport access, then follow the [Habitat download guide](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility) with `--uids hm3d_val_v0.2 --data-path "$PWD/data"`. |
+| ObjectNav download | Scenes | Episodes | Habitat scene UID | `task.dataset_path` |
+| --- | ---: | ---: | --- | --- |
+| [HM3Dv1](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v1/objectnav_hm3d_v1.zip) | 20 | 2,000 | `hm3d_val_v0.1` | `data/datasets/objectnav/hm3d/v1/val/val.json.gz` |
+| [HM3Dv2](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip) (default) | 36 | 1,000 | `hm3d_val_v0.2` | `data/datasets/objectnav/hm3d/v2/val/val.json.gz` |
 
-If `data/scene_datasets/` contains `hm3d` but lacks `hm3d_v0.2`, create a link for the episodes.
+Request [Matterport access](https://matterport.com/habitat-matterport-3d-research-dataset) and follow the [Habitat download guide](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility) using the UID above and `--data-path "$PWD/data"` from the repository root. If installing both versions, download **v2 first, then v1**. Habitat points `hm3d` at the last download. For v2, create or update the `hm3d_v0.2` link to point directly to the v2 scenes.
 
 ```bash
-ln -sT hm3d data/scene_datasets/hm3d_v0.2
+ln -sfnT ../versioned_data/hm3d-0.2/hm3d data/scene_datasets/hm3d_v0.2
 ```
+
+Save [yolo11x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt) and [FastSAM-x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/FastSAM-x.pt) in `models/` for both datasets.
 
 ### Running ACRE
 
-Check the data, render one frame and run both models without API keys. The full validation split contains 1,000 episodes across 36 scenes.
+Run this check for each selected dataset. It loads the episodes, renders one frame and runs both models without API keys.
 
 ```bash
 HABITAT_SIM_LOG=error python -m tool.check_install --render
@@ -92,9 +95,11 @@ python main.py
 
 ### 安装
 
-> 测试环境为 Ubuntu 24.04、Python 3.9、NVIDIA 显卡和 PyTorch 2.8.0（CUDA 12.8）。
+**论文实验环境**　我们在 Habitat 中评测 ACRE，硬件为 Intel Core Ultra 7 265K 处理器和 NVIDIA GeForce RTX 5070 Ti 显卡。
 
-在 Python 3.9 的 [Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/linux.html) 环境中，按官方指南安装 [PyTorch 2.8.0](https://pytorch.org/get-started/previous-versions/#v280)、[Habitat-Sim 0.3.3](https://github.com/facebookresearch/habitat-sim/tree/v0.3.3#installation) 和 [Habitat-Lab 0.3.3](https://github.com/facebookresearch/habitat-lab/tree/v0.3.3#installation)。Habitat-Sim 选择 `withbullet`，无显示器的服务器再加上 `headless`。Habitat-Lab 请切换到 `v0.3.3` 标签，只安装核心包。
+**部署建议**　推荐使用显存至少 16 GB 的 NVIDIA 显卡，性能达到 RTX 5070 Ti 或以上。Habitat-Sim 和 Habitat-Lab 建议使用相同版本（0.3.3 或更高）。本仓库已验证 0.3.3，使用新版时请先运行下方自检。
+
+如需沿用实测环境，请在 Ubuntu 24.04 上使用 Python 3.9 的 [Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/linux.html) 环境，按官方指南安装 [PyTorch 2.8.0](https://pytorch.org/get-started/previous-versions/#v280)（CUDA 12.8）、[Habitat-Sim 0.3.3](https://github.com/facebookresearch/habitat-sim/tree/v0.3.3#installation) 和 [Habitat-Lab 0.3.3](https://github.com/facebookresearch/habitat-lab/tree/v0.3.3#installation)。Habitat-Sim 选择 `withbullet`，无显示器的服务器加上 `headless`。Habitat-Lab 只需安装核心包。
 
 ```bash
 git clone https://github.com/WAINK12138/ACRE.git
@@ -107,23 +112,24 @@ printf '\n/config.yaml\n/models\n/data\n/output/\n' >> .git/info/exclude
 
 ### 数据集
 
-以下命令均在仓库根目录执行。按[示例配置](config.example.yaml)的默认路径准备文件。
+论文在 **HM3Dv1 和 HM3Dv2** 两个验证集上进行了评测。点击表中数据集名称下载 ObjectNav 任务包，解压完整的 `val/` 目录（含 `content/`），使 `val.json.gz` 的位置与表中路径一致。切换数据集时，将 `config.yaml` 中的 `task.dataset_path` 改为对应路径，参见[示例配置](config.example.yaml)。
 
-| 资源 | 存放位置 |
-| --- | --- |
-| [yolo11x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt) 和 [FastSAM-x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/FastSAM-x.pt) | 两个权重文件都放到 `models/`。 |
-| [ObjectNav HM3Dv2 导航任务](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip) | 将压缩包中 `val/` 下的 `val.json.gz` 和 `content/` 解压到 `data/datasets/objectnav/hm3d/v2/val/`。 |
-| [HM3D v0.2 场景](https://matterport.com/habitat-matterport-3d-research-dataset) | 申请 Matterport 访问权限后，按 [Habitat 官方下载指南](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility)操作，参数使用 `--uids hm3d_val_v0.2 --data-path "$PWD/data"`。 |
+| ObjectNav 任务下载 | 场景数 | 回合数 | Habitat 场景 UID | `task.dataset_path` |
+| --- | ---: | ---: | --- | --- |
+| [HM3Dv1](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v1/objectnav_hm3d_v1.zip) | 20 | 2,000 | `hm3d_val_v0.1` | `data/datasets/objectnav/hm3d/v1/val/val.json.gz` |
+| [HM3Dv2](https://dl.fbaipublicfiles.com/habitat/data/datasets/objectnav/hm3d/v2/objectnav_hm3d_v2.zip)（默认） | 36 | 1,000 | `hm3d_val_v0.2` | `data/datasets/objectnav/hm3d/v2/val/val.json.gz` |
 
-若 `data/scene_datasets/` 下只有 `hm3d`，请创建任务文件引用的 `hm3d_v0.2` 软链接。
+申请 [Matterport 访问权限](https://matterport.com/habitat-matterport-3d-research-dataset)后，按 [Habitat 下载指南](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#downloading-hm3d-with-the-download-utility)在仓库根目录使用表中的 UID 和 `--data-path "$PWD/data"` 下载场景。若两版都安装，请**先下载 v2，再下载 v1**，让 `hm3d` 指向最后下载的 v1。使用 v2 时，执行以下命令将 `hm3d_v0.2` 链接到独立的 v2 场景目录。
 
 ```bash
-ln -sT hm3d data/scene_datasets/hm3d_v0.2
+ln -sfnT ../versioned_data/hm3d-0.2/hm3d data/scene_datasets/hm3d_v0.2
 ```
+
+两套数据集共用 [yolo11x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt) 和 [FastSAM-x.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/FastSAM-x.pt)，请将两个权重文件放入 `models/`。
 
 ### 运行指南
 
-先检查数据、渲染一帧图像并运行两个模型。自检无需 API 密钥。完整验证集包含 36 个场景、1,000 个回合。
+切换数据集后，运行以下命令检查任务文件、渲染一帧图像并测试两个模型，无需 API 密钥。
 
 ```bash
 HABITAT_SIM_LOG=error python -m tool.check_install --render
